@@ -1,0 +1,22 @@
+@model Tag
+
+<form asp-controller="Tag" asp-action="UpdateTag" method="post" class="card-body">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label asp-for="Name">Name</label>
+        <input type="text" class="form-control" asp-for="Name" placeholder="Enter Tag Name">
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="card-footer">
+        <button type="submit" class="btn btn-warning">Update</button>
+        <a asp-controller="Tag" asp-action="GetAllTag" class="btn btn-secondary">Back</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

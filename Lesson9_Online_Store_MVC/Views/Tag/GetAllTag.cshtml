@@ -1,0 +1,38 @@
+@model Lesson9_Online_Store_Business.Models.PagedResult<Tag>
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h3 class="card-title">Tags Table</h3>
+        <a asp-controller="Tag" asp-action="AddTag" class="btn btn-primary">Add Tag</a>
+    </div>
+
+    <div class="card-body">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th style="width: 10px">#</th>
+                    <th>Name</th>
+                    <th>CreatedAt</th>
+                    <th style="width: 180px">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var tag in Model.Items)
+                {
+                    <tr>
+                        <td>@tag.Id</td>
+                        <td>@tag.Name</td>
+                        <td>@tag.CreatedAt</td>
+                        <td>
+                            <a asp-controller="Tag" asp-action="UpdateTag" asp-route-id="@tag.Id" class="btn btn-sm btn-warning">Edit</a>
+                            <a asp-controller="Tag" asp-action="DeleteTag" asp-route-id="@tag.Id" class="btn btn-sm btn-danger"
+                               onclick="return confirm('Silinsin?')">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <partial name="_Pagination" model="new Lesson9_Online_Store_MVC.Models.PaginationViewModel { Page = Model.Page, TotalPages = Model.TotalPages, PageSize = Model.PageSize, Controller = "Tag", Action = "GetAllTag" }" />
+    </div>
+</div>

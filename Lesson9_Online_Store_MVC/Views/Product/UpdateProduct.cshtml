@@ -1,0 +1,75 @@
+@model Lesson9_Online_Store_MVC.Models.ProductUpdateVm
+
+<form asp-controller="Product" asp-action="UpdateProduct" method="post" enctype="multipart/form-data" class="card-body">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="ExistingImageUrl" />
+
+    <div class="form-group">
+        <label asp-for="CategoryId">Category (SelectList)</label>
+        <select asp-for="CategoryId" class="form-control" asp-items="ViewBag.CategorySelectList">
+            <option value="">Select Category</option>
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Name">Name</label>
+        <input type="text" class="form-control" asp-for="Name" placeholder="Enter Name">
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Description">Description</label>
+        <textarea class="form-control" asp-for="Description" rows="3" placeholder="Enter Description"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Price">Price</label>
+        <input type="number" step="0.01" class="form-control" asp-for="Price" placeholder="Enter Price">
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="ProductCount">Count</label>
+        <input type="number" class="form-control" asp-for="ProductCount" placeholder="Enter Count">
+        <span asp-validation-for="ProductCount" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Existing Image</label>
+        @if (!string.IsNullOrWhiteSpace(Model.ExistingImageUrl))
+        {
+            <div>
+                <img src="@Model.ExistingImageUrl" style="max-height:90px;border:1px solid #ddd;padding:4px;border-radius:6px;" />
+            </div>
+        }
+        else
+        {
+            <div class="text-muted">No image</div>
+        }
+    </div>
+
+    <div class="form-group">
+        <label asp-for="ImageFile">New Image (IFormFile)</label>
+        <input type="file" class="form-control" asp-for="ImageFile" accept="image/*">
+        <span asp-validation-for="ImageFile" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label>Tags (MultiSelectList)</label>
+        <select asp-for="TagIds" class="form-control" multiple asp-items="ViewBag.TagMultiSelectList"></select>
+        <span asp-validation-for="TagIds" class="text-danger"></span>
+    </div>
+
+    <div class="card-footer">
+        <button type="submit" class="btn btn-warning">Update</button>
+        <a asp-controller="Product" asp-action="GetAllProduct" class="btn btn-secondary">Back</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
